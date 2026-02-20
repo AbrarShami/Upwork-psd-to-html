@@ -1,0 +1,461 @@
+     @font-face {
+         font-family: 'Gibson-regular';
+         src: url('../fonts/Gibson_Regular.otf') format('opentype');
+     }
+
+     @font-face {
+         font-family: 'Gibson-medium';
+         src: url('../fonts/Gibson_Medium.otf') format('opentype');
+     }
+
+     @font-face {
+         font-family: 'Gibson-semi-bold';
+         src: url('../fonts/Gibson_SemiBold.otf') format('opentype');
+     }
+
+     @font-face {
+         font-family: 'Gibson-bold';
+         src: url('../fonts/Gibson_Bold.otf') format('opentype');
+     }
+
+     * {
+         margin: 0;
+         padding: 0;
+         box-sizing: border-box;
+     }
+
+     body {
+         font-family: 'Gibson-regular';
+         min-height: 100vh;
+         color: #282828;
+         display: flex;
+         flex-direction: column;
+     }
+
+     /* Mobile Navbar Toggle Button */
+     .menu-toggle {
+         display: inline-block;
+         background: none;
+         color: #fff;
+         padding: 0 10px;
+         border: none;
+         text-align: left;
+         font-size: 16px;
+     }
+
+     .mobile-header {
+         display: flex;
+         justify-content: space-between;
+         align-items: center;
+         padding: 10px;
+         background: #002942;
+     }
+
+     /* Sidebar */
+     .sidebar {
+         width: 160px;
+         background: #002942;
+         color: #fff;
+         padding: 20px 8px;
+         transition: 0.3s;
+         position: fixed;
+         height: calc(100vh - 43px);
+         top: 43px;
+         z-index: 999;
+         left: -160px;
+     }
+
+     .sidebar.active {
+         left: 0;
+     }
+
+     .sidebar .logo {
+         display: none;
+     }
+
+     .Navbar {
+         margin-top: 24px;
+         display: flex;
+         flex-direction: column;
+         gap: 4px;
+     }
+
+     .Navbar a {
+         display: block;
+         color: white;
+         text-decoration: none;
+         padding: 8px 16px;
+         border-radius: 10px;
+         font-size: 16px;
+         line-height: 24px;
+     }
+
+
+     .Navbar a:hover,
+     .Navbar a.active {
+         background: #005890;
+     }
+
+     /* Main Content */
+     .main-content {
+         flex: 1;
+         padding: 0 24px 24px;
+     }
+
+     .card-container {
+         display: flex;
+         gap: 20px;
+         flex-wrap: wrap;
+     }
+
+     .card {
+         flex: 1;
+         min-width: 200px;
+         background: #fff;
+         padding: 20px;
+         border-radius: 8px;
+         box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+     }
+
+     .main-content .content-head {
+         padding: 12px 0;
+         display: flex;
+         justify-content: space-between;
+         width: 100%;
+     }
+
+     .tabs-container {
+         max-width: 600px;
+         margin: auto;
+         background: white;
+         border-radius: 8px;
+         box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+         overflow: hidden;
+
+     }
+
+     /* Tab Buttons */
+     .tabs {
+         display: flex;
+         padding: 2px;
+         background: #efeff0;
+         gap: 4px;
+         border-radius: 10px;
+         margin-bottom: 24px;
+         width: 100%;
+     }
+
+     .tab-button {
+         flex: 1;
+         padding: 12px 0;
+         cursor: pointer;
+         background: none;
+         border: none;
+         font-family: 'Gibson-regular';
+         font-size: 16px;
+         font-weight: 400;
+         transition: 0.3s;
+         color: #4D4D4D;
+         border-radius: 8px;
+     }
+
+     .tab-button:hover {
+         background: #e0e0e3;
+     }
+
+     .tab-button.active {
+         background-color: #fff;
+         box-shadow: 0px 3px 8px 0px #0000001F;
+     }
+
+     /* Tab Content */
+     .tab-content {
+         display: none;
+         padding: 20px;
+         animation: fadeIn 0.3s ease-in-out;
+     }
+
+     .tab-content.active {
+         display: block;
+     }
+
+     .actions-container {
+         display: flex;
+         gap: 4px;
+     }
+
+     .content-head .actions-container {
+         display: none;
+     }
+
+     .actions-container .action-item {
+         width: 52px;
+         text-align: center;
+         text-decoration: none;
+     }
+
+     .actions-container .action-item .label {
+         font-family: 'Gibson-regular';
+         font-size: 12px;
+         line-height: 16px;
+         color: #4D4D4D;
+         max-width: 70px;
+         white-space: nowrap;
+         overflow: hidden;
+         text-overflow: ellipsis;
+     }
+
+     @keyframes fadeIn {
+         from {
+             opacity: 0;
+         }
+
+         to {
+             opacity: 1;
+         }
+     }
+
+
+     .sections h1 {
+         margin: 0;
+         font-size: 32px;
+         font-weight: bold;
+         line-height: 40px;
+         margin-bottom: 24px;
+         color: #282828;
+     }
+
+     .sections .sections-content {
+         display: flex;
+         flex-direction: column;
+     }
+
+     /* Balance Sheet */
+     .balance-container {
+         width: 100%;
+         box-sizing: border-box;
+         order: 1;
+     }
+
+     .balance-container .sub-heading {
+         font-family: 'Gibson-medium';
+         font-size: 20px;
+         font-weight: 500;
+         line-height: 26px;
+         font-weight: bold;
+         color: #282828;
+     }
+
+     .balance-container .items {
+         margin-top: 16px;
+         display: flex;
+         flex-direction: column;
+         gap: 8px 0;
+     }
+
+     .balance-container .item {
+         display: flex;
+         justify-content: space-between;
+         font-size: 16px;
+         line-height: 24px;
+     }
+
+     .balance-container .amount {
+         color: #949494;
+         font-weight: 500;
+     }
+
+     .balance-container .item.active .amount {
+         color: #4D4D4D;
+     }
+
+     .balance-container .item.positive .amount {
+         color: #138000;
+     }
+
+     .balance-container .negative {
+         color: #d9534f;
+     }
+
+     .balance-container .summary {
+         margin-top: 24px;
+     }
+
+     .balance-container .summary-item {
+         display: flex;
+         justify-content: space-between;
+         font-size: 16px;
+         line-height: 24px;
+         margin-top: 16px;
+     }
+
+     .balance-container .summary-item span {
+         font-weight: 600;
+     }
+
+
+     /* Balance Card */
+     .balance-card {
+         max-width: 466px;
+         width: 100%;
+         position: relative;
+         text-align: center;
+         margin-bottom: 24px;
+     }
+
+     .balance-grid {
+         display: flex;
+         justify-content: space-between;
+         flex-wrap: wrap;
+         gap: 16px;
+         border-radius: 8px;
+         background: #F5F5F5;
+         padding: 16px;
+     }
+
+     .balance-card .balance-section {
+         width: 100%;
+         display: flex;
+         justify-content: space-between;
+         text-align: left;
+     }
+
+     .balance-card .balance-section>div {
+         width: 50%;
+     }
+
+     .balance-card .label {
+         font-family: 'Gibson-medium';
+         font-size: 14px;
+         line-height: 20px;
+         font-weight: 500;
+         color: #4D4D4D;
+     }
+
+     .balance-card .amount {
+         font-family: 'Gibson-semi-bold';
+         font-size: 32px;
+         font-weight: 600;
+         margin-top: 4px;
+     }
+
+     .balance-card .due-date {
+         font-family: 'Gibson-regular';
+         font-size: 16px;
+         line-height: 20px;
+         color: #4D4D4D;
+         margin-top: 4px;
+     }
+
+     .balance-card .note {
+         font-family: 'Gibson-regular';
+         font-size: 12px;
+         line-height: 16px;
+         color: #949494;
+         max-width: 211px;
+     }
+
+     .balance-card .payment-btn {
+         background: linear-gradient(135deg, #1f6fa9, #155e8a);
+         color: #fff;
+         border: none;
+         padding: 4px 40px;
+         border-radius: 30px;
+         font-family: 'Gibson-regular';
+         font-size: 16px;
+         line-height: 24px;
+         font-weight: 500;
+         cursor: pointer;
+         box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+         transition: 0.3s;
+         height: 36px;
+         width: 188px;
+     }
+
+     .balance-card .payment-btn:hover {
+         transform: translateY(-2px);
+         background: linear-gradient(135deg, #005890, #004875);
+         box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+     }
+
+     /* Responsive */
+     @media (min-width: 767px) {
+         .mobile-header .actions-container {
+             display: none;
+         }
+
+         .tabs {
+             width: 436px;
+         }
+
+         .balance-container {
+             max-width: 460px;
+         }
+
+         .balance-card .balance-grid {
+             flex-direction: column;
+         }
+
+         .balance-card .amount {
+             font-size: 32px;
+         }
+
+         .balance-card {
+             max-width: 460px;
+         }
+
+         .mobile-header {
+             display: none;
+         }
+     }
+
+     /* Tablet & Mobile - full width */
+     @media (min-width: 1024px) {
+         .balance-container {
+             max-width: 434px;
+             order: 0;
+         }
+
+         .tabs {
+             width: 567px;
+         }
+
+         .sections .sections-content {
+             display: flex;
+             gap: 56px;
+             flex-direction: row;
+         }
+
+         .balance-card {
+             max-width: 466px;
+             order: 1;
+             margin-bottom: 0;
+         }
+
+         .balance-card .balance-section {
+             text-align: center;
+         }
+     }
+
+     /* Responsive */
+     @media (min-width: 767px) {
+         body {
+             flex-direction: row;
+         }
+
+         .sidebar {
+             max-width: none;
+             height: 100vh;
+             overflow: hidden;
+             padding: 16px 8px;
+             position: static;
+         }
+
+         .sidebar .logo {
+             display: flex;
+         }
+
+         .main-content {
+             padding: 15px;
+         }
+     }
